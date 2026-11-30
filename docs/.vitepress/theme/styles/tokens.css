@@ -1,0 +1,76 @@
+/*
+ * Akali 的设计变量。
+ * 三个品牌色直接取自 logo，并且在全站固定表示三种调用结果：
+ *   紫 = Akali 自己 / 放行    粉 = 热点    黄 = 降级
+ */
+:root {
+  --ak-purple: #8759f2;
+  --ak-pink: #ff3e80;
+  --ak-yellow: #ffc300;
+
+  /* 上面要放白色小字的紫色填充：比 logo 紫略深一点，对比度够 */
+  --ak-purple-solid: #7848ec;
+
+  /* 文字用的紫，在浅色背景上对比度足够 */
+  --ak-purple-text: #6a3be4;
+  --ak-pink-text: #cc1f5e;
+  --ak-yellow-text: #8a6200;
+
+  --ak-purple-soft: rgba(135, 89, 242, 0.12);
+  --ak-pink-soft: rgba(255, 62, 128, 0.12);
+  --ak-yellow-soft: rgba(255, 195, 0, 0.2);
+
+  --ak-bg: #f7f4ff;
+  --ak-bg-alt: #efe9fe;
+  --ak-surface: #ffffff;
+  --ak-ink: #1b1338;
+  --ak-ink-2: #4d4570;
+  --ak-ink-3: #6b6490;
+  --ak-line: #e3dcf8;
+  --ak-line-strong: #cfc5f0;
+
+  --ak-shadow: 0 1px 2px rgba(48, 24, 120, 0.06), 0 14px 34px -14px rgba(48, 24, 120, 0.22);
+  --ak-shadow-lift: 0 2px 4px rgba(48, 24, 120, 0.08), 0 28px 56px -20px rgba(48, 24, 120, 0.32);
+
+  --ak-font-display: 'Smiley Sans Oblique', 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Hiragino Sans GB',
+    'Microsoft YaHei', sans-serif;
+  --ak-font-text: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --ak-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas,
+    'PingFang SC', 'Microsoft YaHei', monospace;
+
+  /* 首页版心 */
+  --ak-wrap: 1200px;
+  --ak-gutter: 24px;
+
+  --ak-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ak-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dark {
+  --ak-purple-text: #b9a3ff;
+  --ak-pink-text: #ff7aa8;
+  --ak-yellow-text: #ffd34d;
+
+  --ak-purple-soft: rgba(135, 89, 242, 0.2);
+  --ak-pink-soft: rgba(255, 62, 128, 0.18);
+  --ak-yellow-soft: rgba(255, 195, 0, 0.16);
+
+  --ak-bg: #110c24;
+  --ak-bg-alt: #171032;
+  --ak-surface: #1c1540;
+  --ak-ink: #f2eeff;
+  --ak-ink-2: #c5bde8;
+  --ak-ink-3: #958dbd;
+  --ak-line: #2c2356;
+  --ak-line-strong: #3f3477;
+
+  --ak-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+  --ak-shadow-lift: 0 0 0 1px rgba(255, 255, 255, 0.05) inset, 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+}
+
+@media (min-width: 960px) {
+  :root {
+    --ak-gutter: 40px;
+  }
+}

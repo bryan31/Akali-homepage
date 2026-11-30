@@ -1,0 +1,244 @@
+/* 把 Akali 的变量接到 VitePress 默认主题上，文档页和首页共用同一套明暗配色 */
+
+:root {
+  --vp-c-brand-1: var(--ak-purple-text);
+  --vp-c-brand-2: #7a4bee;
+  --vp-c-brand-3: var(--ak-purple);
+  --vp-c-brand-soft: var(--ak-purple-soft);
+
+  --vp-c-bg: var(--ak-bg);
+  --vp-c-bg-alt: var(--ak-bg-alt);
+  --vp-c-bg-elv: var(--ak-surface);
+  --vp-c-bg-soft: #ece6fc;
+
+  --vp-c-text-1: var(--ak-ink);
+  --vp-c-text-2: var(--ak-ink-2);
+  --vp-c-text-3: var(--ak-ink-3);
+
+  --vp-c-divider: var(--ak-line);
+  --vp-c-gutter: var(--ak-line);
+  --vp-c-border: var(--ak-line-strong);
+
+  --vp-c-default-1: #d9d1f2;
+  --vp-c-default-2: #e3dcf8;
+  --vp-c-default-3: #ece6fc;
+  --vp-c-default-soft: rgba(135, 89, 242, 0.08);
+
+  /* 提示块跟着品牌色走：tip 紫、warning 黄、danger 粉 */
+  --vp-c-tip-1: var(--ak-purple-text);
+  --vp-c-tip-2: #7a4bee;
+  --vp-c-tip-3: var(--ak-purple);
+  --vp-c-tip-soft: var(--ak-purple-soft);
+
+  --vp-c-warning-1: var(--ak-yellow-text);
+  --vp-c-warning-2: #b88600;
+  --vp-c-warning-3: var(--ak-yellow);
+  --vp-c-warning-soft: var(--ak-yellow-soft);
+
+  --vp-c-danger-1: var(--ak-pink-text);
+  --vp-c-danger-2: #e02a6c;
+  --vp-c-danger-3: var(--ak-pink);
+  --vp-c-danger-soft: var(--ak-pink-soft);
+
+  --vp-font-family-base: var(--ak-font-text);
+  --vp-font-family-mono: var(--ak-font-mono);
+
+  --vp-nav-bg-color: color-mix(in srgb, var(--ak-bg) 82%, transparent);
+  --vp-sidebar-bg-color: var(--ak-bg-alt);
+  --vp-local-nav-bg-color: color-mix(in srgb, var(--ak-bg) 88%, transparent);
+
+  --vp-button-brand-bg: var(--ak-purple-solid);
+  --vp-button-brand-hover-bg: #7645ea;
+  --vp-button-brand-active-bg: #6a3be4;
+
+  --vp-code-block-bg: var(--ak-surface);
+  --vp-code-block-divider-color: var(--ak-line);
+  --vp-code-color: var(--ak-purple-text);
+  --vp-code-bg: var(--ak-purple-soft);
+  --vp-code-line-highlight-color: var(--ak-purple-soft);
+  --vp-code-copy-code-bg: var(--ak-bg);
+  --vp-code-copy-code-hover-bg: var(--ak-bg-alt);
+  --vp-code-copy-code-border-color: var(--ak-line);
+  --vp-code-copy-code-hover-border-color: var(--ak-line-strong);
+  --vp-code-lang-color: var(--ak-ink-3);
+  --vp-code-tab-bg: var(--ak-bg-alt);
+  --vp-code-tab-divider: var(--ak-line);
+
+  --vp-custom-block-tip-code-bg: var(--ak-purple-soft);
+  --vp-backdrop-bg-color: rgba(27, 19, 56, 0.45);
+  --vp-local-search-highlight-bg: var(--ak-yellow);
+  --vp-local-search-highlight-text: #1b1338;
+}
+
+.dark {
+  --vp-c-brand-2: #a288ff;
+  --vp-c-bg-soft: #1f1746;
+  --vp-c-default-1: #3f3477;
+  --vp-c-default-2: #2c2356;
+  --vp-c-default-3: #231b49;
+  --vp-c-default-soft: rgba(185, 163, 255, 0.1);
+  --vp-c-tip-2: #a288ff;
+  --vp-c-warning-2: #ffcf40;
+  --vp-c-danger-2: #ff5c93;
+  --vp-button-brand-hover-bg: #9670ff;
+  --vp-button-brand-active-bg: #7645ea;
+  --vp-code-block-bg: #1a1339;
+  --vp-backdrop-bg-color: rgba(6, 3, 16, 0.65);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+::selection {
+  background: var(--ak-purple);
+  color: #fff;
+}
+
+/* ---------- 顶部导航 ---------- */
+
+.VPNav {
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+}
+
+/* 首页滚到顶时导航完全透明，主视觉从屏幕最上沿开始 */
+.VPNav:has(.VPNavBar.home.top) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.VPNavBarTitle .title {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.VPNavBarTitle .logo {
+  height: 26px;
+  margin-right: 10px;
+  transition: transform 0.5s var(--ak-ease-spring);
+}
+
+.VPNavBarTitle .title:hover .logo {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.VPNavBarMenuLink {
+  position: relative;
+}
+
+.VPNavBarMenuLink::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 14px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--ak-purple);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ak-ease-out);
+}
+
+.VPNavBarMenuLink:hover::after,
+.VPNavBarMenuLink.active::after {
+  transform: scaleX(1);
+}
+
+.VPNavBarMenuLink.active {
+  color: var(--vp-c-text-1) !important;
+}
+
+/* ---------- 明暗切换：从开关位置向外铺开 ---------- */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root),
+.dark::view-transition-new(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root),
+.dark::view-transition-old(root) {
+  z-index: 9999;
+}
+
+/* 明暗切换现在是图标按钮（components/AppearanceToggle.vue），和右边的 GitHub、Gitee 图标并成一组，
+ * 去掉它们之间的分隔线，前面的分隔线也收窄一点 */
+.VPNavBar .content-body .appearance + .social-links::before {
+  display: none;
+}
+
+.VPNavBar .content-body .menu + .appearance::before {
+  margin-right: 4px;
+}
+
+/* "..." 菜单和手机菜单里那一行的高度按开关算的，图标按钮稍大，往回收一点 */
+.VPNavBarExtra .appearance-action .AkAppearance,
+.VPNavScreenAppearance .AkAppearance {
+  margin: -6px -8px -6px 0;
+}
+
+/* ---------- 首页：去掉默认主题给 home 布局留的下边距，页脚由首页自己画 ---------- */
+
+.VPHome {
+  margin-bottom: 0 !important;
+}
+
+/* ---------- 搜索框 ---------- */
+
+.DocSearch-Button,
+.VPNavBarSearchButton {
+  border-radius: 999px !important;
+}
+
+@media (min-width: 768px) {
+  .VPNavBarSearch .DocSearch-Button {
+    background: color-mix(in srgb, var(--ak-surface) 70%, transparent) !important;
+    border: 1px solid var(--ak-line) !important;
+  }
+
+  .VPNavBarSearch .DocSearch-Button:hover {
+    border-color: var(--ak-purple) !important;
+  }
+}
+
+/* ---------- 侧边栏 ---------- */
+
+.VPSidebar .VPSidebarItem.level-0 > .item > .text {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--ak-ink-3);
+}
+
+.VPSidebar .VPSidebarItem.level-1 > .item {
+  border-radius: 10px;
+  padding-left: 12px;
+  margin-left: -12px;
+  transition: background-color 0.2s;
+}
+
+.VPSidebar .VPSidebarItem.level-1 > .item:hover {
+  background: var(--ak-purple-soft);
+}
+
+.VPSidebar .VPSidebarItem.level-1.is-active > .item {
+  background: var(--ak-purple-soft);
+}
+
+.VPSidebar .VPSidebarItem.level-1.is-active > .item .text {
+  color: var(--ak-purple-text);
+  font-weight: 600;
+}

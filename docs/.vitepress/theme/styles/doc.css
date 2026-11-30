@@ -1,0 +1,214 @@
+/* 文档正文 */
+
+.vp-doc h1 {
+  font-family: var(--ak-font-display);
+  font-size: 40px;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+}
+
+.vp-doc h1::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 6px;
+  margin-top: 18px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--ak-purple) 0 50%,
+    transparent 50% 58%,
+    var(--ak-pink) 58% 72%,
+    transparent 72% 80%,
+    var(--ak-yellow) 80% 100%
+  );
+}
+
+.vp-doc h2 {
+  margin-top: 56px;
+  padding-top: 28px;
+  font-size: 25px;
+  letter-spacing: 0;
+}
+
+.vp-doc h3 {
+  font-size: 19px;
+}
+
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.85;
+}
+
+.vp-doc a {
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--ak-purple) 45%, transparent);
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+
+.vp-doc a:hover {
+  text-decoration-color: currentColor;
+}
+
+.vp-doc :not(pre) > code {
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.86em;
+}
+
+.vp-doc div[class*='language-'] {
+  border: 1px solid var(--ak-line);
+  border-radius: 16px;
+}
+
+@media (max-width: 639px) {
+  .vp-doc div[class*='language-'] {
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+  }
+}
+
+.vp-doc [class*='language-'] code {
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+/* 表格：铺满正文宽度，表头用浅紫 */
+.vp-doc table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--ak-line);
+  border-radius: 16px;
+  overflow: hidden;
+  font-size: 14px;
+}
+
+.vp-doc tr {
+  border: 0;
+  background: transparent !important;
+}
+
+.vp-doc th,
+.vp-doc td {
+  border: 0;
+  border-bottom: 1px solid var(--ak-line);
+  padding: 11px 16px;
+  vertical-align: top;
+}
+
+.vp-doc tr:last-child td {
+  border-bottom: 0;
+}
+
+.vp-doc th {
+  background: var(--ak-bg-alt);
+  color: var(--ak-ink-2);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.vp-doc tbody tr:hover td {
+  background: var(--ak-purple-soft);
+}
+
+/* 数字列右对齐，方便比大小 */
+.vp-doc td[align='right'],
+.vp-doc th[align='right'] {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 太宽的表格在小屏上横向滚动 */
+.vp-doc .table-scroll {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+.vp-doc .table-scroll table {
+  margin: 0;
+  min-width: 640px;
+}
+
+.vp-doc .custom-block {
+  border-radius: 16px;
+  border-width: 0;
+  padding: 18px 20px 12px;
+}
+
+.vp-doc .custom-block-title {
+  font-weight: 700;
+}
+
+.vp-doc blockquote {
+  border-left: 4px solid var(--ak-purple);
+  border-radius: 0 12px 12px 0;
+  background: var(--ak-purple-soft);
+  padding: 12px 18px;
+}
+
+.vp-doc blockquote > p {
+  color: var(--ak-ink-2);
+  font-size: 15px;
+}
+
+/* 文档里的“结果”标签：和首页同一套语义色 */
+.vp-doc .ak-tag {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-family: var(--ak-font-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+.vp-doc .ak-tag.pass {
+  background: var(--ak-purple-soft);
+  color: var(--ak-purple-text);
+}
+
+.vp-doc .ak-tag.hot {
+  background: var(--ak-pink-soft);
+  color: var(--ak-pink-text);
+}
+
+.vp-doc .ak-tag.fallback {
+  background: var(--ak-yellow-soft);
+  color: var(--ak-yellow-text);
+}
+
+/* 上一页 / 下一页 */
+.VPDocFooter .pager-link {
+  border-radius: 16px;
+  transition:
+    border-color 0.25s,
+    transform 0.35s var(--ak-ease-out),
+    box-shadow 0.35s;
+}
+
+.VPDocFooter .pager-link:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ak-shadow);
+}
+
+/* 右侧目录 */
+.VPDocAsideOutline .outline-marker {
+  width: 3px;
+  border-radius: 3px;
+  background: var(--ak-purple);
+}
+
+/* 微信群二维码：别让大图撑满 */
+.vp-doc img.ak-qr {
+  width: 260px;
+  max-width: 70%;
+  border-radius: 16px;
+  border: 1px solid var(--ak-line);
+}

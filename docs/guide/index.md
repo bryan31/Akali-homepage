@@ -1,21 +1,60 @@
 # 介绍
 
-Akali（阿卡丽）是一个轻量级本地化热点检测/降级框架，适用于大流量场景，可轻松解决业务中超高流量的并发查询等场景。并且接入和使用极其简单，10秒钟即可接入使用！
+Akali（阿卡丽）是一个轻量级本地化热点检测/降级框架，适用于大流量场景，可轻松解决业务中超高流量的并发查询等场景。并且接入和使用极其简单，10 秒钟即可接入使用！
 
-Akali框架的理念就是小巧，实用，来无影去无踪，丝血团战，满血退场，所到之处，皆为虚无。
+Akali 框架的理念就是小巧，实用，来无影去无踪，丝血团战，满血退场，所到之处，皆为虚无。
 
-## 依赖
+## 它做两件事
 
-```xml
-<dependency>
-  <groupId>org.dromara</groupId>
-  <artifactId>akali</artifactId>
-  <version>1.1.4</version>
-</dependency>
+**热点处理。** 给方法加上 `@AkaliHot`，Akali 会实时统计每一组参数的调用量。某组参数的调用超过阈值，就把它提为热点，之后直接用热点数据返回，不再压向下游；调用降下来，自动摘除，一切恢复原样。
+
+**降级。** 给方法加上 `@AkaliFallback`，当这个方法的 QPS 或者正在执行的线程数达到阈值，后面的调用改走你定义的降级方法；压力降下来，自动恢复。
+
+两件事都发生在你的应用进程里。Akali 不需要部署服务端，也不依赖任何中间件。
+
+```java
+@AkaliHot(grade = FlowGradeEnum.FLOW_GRADE_QPS, count = 50, duration = 5)
+public SkuInfo getSkuInfo(String skuCode) {
+  // 你原来的业务代码
+}
 ```
 
-中央仓库可依赖到。
+## 特性
+
+- **两个注解**：`@AkaliHot` 和 `@AkaliFallback`，标在方法上就生效
+- **自动识别、自动摘除**：成为热点、触发降级、恢复正常，全部自动完成
+- **热点 key 可以自己指定**：用 SpEL 表达式挑出参与识别的参数
+- **防击穿**：key 刚成为热点时只放一个请求去执行，其余的等它的结果
+- **自研限流器**：内核不依赖 Sentinel，判断和计数是原子的，并发再高也不会超放
+- **零第三方依赖**：只需要应用里已有的 Spring
+- **兼容面广**：JDK 8 ~ JDK 25，Spring Boot 2.x / 3.x / 4.x，同一个 jar
+- **可观测**：自带 Micrometer 指标，也可以监听每一次调用的结果
+
+## 2.0.0 有什么不同
+
+2.0.0 最大的变化在内核：**限流计数不再依赖 Sentinel，换成了自研限流器。** 它只为降级和热点这两件事而写，比 1.1.5 里基于 Sentinel 的实现快得多：Linux 上 16 个线程压测，命中热点快 37 倍，降级已触发快 12 ~ 23 倍。
+
+代理层和热点缓存也一起重写了，用法没有变：
+
+| | 1.1.5 | 2.0.0 |
+| --- | --- | --- |
+| 代理 | 每个 bean 一个 ByteBuddy 子类代理 | Spring AOP，和事务、缓存共用同一个代理 |
+| 限流计数 | 依赖 Sentinel | 自研限流器，判断和计数是原子的 |
+| 热点 key | 参数序列化成 JSON 再取 MD5 | 按参数的值比较，支持 SpEL 指定 |
+| 热点数据 | 固定缓存一段时间 | 热点期间持续刷新，并且防击穿 |
+| 第三方依赖 | Sentinel、Hutool、fastjson、ByteBuddy | 无 |
+| JDK | JDK 21 及以上无法启动 | JDK 8 ~ JDK 25 |
+
+完整的对比数据见[性能](./performance)。从旧版本升级请看[从 1.x 升级](./upgrade)。
+
+::: tip 还在用 1.1.5？
+旧版文档原样保留着。点页面左上角的版本号，可以随时切换到 1.1.5 的文档。
+:::
+
+## 和 hotkey 的区别
+
+熟悉开源项目的同学看到这里可能会想到京东的 `hotkey`。Akali 和它不同：Akali 完全在本地运行，不依赖服务端，统计只在当前应用实例内进行，接入也简单得多。
 
 ## 作者
 
-Akali作者是铂赛东，著有[LiteFlow](https://liteflow.cc/)和[TLog](https://tlog.yomahub.com/)两个GVP框架。
+Akali 的作者是铂赛东，著有 [LiteFlow](https://liteflow.cc/) 和 [TLog](https://tlog.yomahub.com/) 两个 GVP 框架。Akali 是 [Dromara](https://dromara.org/) 开源社区的项目。
